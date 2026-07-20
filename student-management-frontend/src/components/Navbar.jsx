@@ -1,23 +1,31 @@
-function Navbar(){
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
-    return(
+function Navbar() {
+  const { logout } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-        <nav className="navbar navbar-dark bg-dark">
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
-            <div className="container-fluid">
-
-                <span className="navbar-brand">
-
-                    Student Management
-
-                </span>
-
-            </div>
-
-        </nav>
-
-    )
-
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div className="container-fluid">
+        <span className="navbar-brand fw-bold">
+          🎓 Student Management
+        </span>
+        <button
+          className="btn btn-outline-light btn-sm"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+      </div>
+    </nav>
+  );
 }
 
 export default Navbar;

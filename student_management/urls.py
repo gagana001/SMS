@@ -4,9 +4,9 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.views.generic import RedirectView
 from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
     TokenRefreshView
 )
+from api.token_views import CustomTokenView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -16,7 +16,7 @@ urlpatterns = [
     path('',RedirectView.as_view(url='/students/',permanent=True)),
     path(
     'api/token/',
-    TokenObtainPairView.as_view(),
+    CustomTokenView.as_view(),
     name='token_obtain_pair'
 ),
 path(

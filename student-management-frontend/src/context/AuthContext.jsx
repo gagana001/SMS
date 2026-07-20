@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
         try {
 
             const response = await api.post(
-                "/token/",
+                "token/",
                 {
                     username,
                     password,

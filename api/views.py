@@ -1,15 +1,18 @@
 from rest_framework import generics
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter,OrderingFilter
-from students.models import Student
+from django.db.models import Avg
+from students.models import Student, Department, Course
 
 from .serializers import (
     StudentSerializer,
     StudentWriteSerializer,
+    UserSerializer,
 )
 
-
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.views import APIView
+from rest_framework.response import Response
 
 
 class StudentListCreateAPI(generics.ListCreateAPIView):
@@ -65,4 +68,28 @@ class StudentRetrieveUpdateDestroyAPI(
             return StudentWriteSerializer
 
         return StudentSerializer
-    
+
+
+class DashbaordAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        total_students = Student.objects.filter(user__role='STUDENT').count()
+        total_departments = Department.objects.count()
+        total_courses = Course.objects.count()
+        avg_cgpa = Student.objects.filter(user__role='STUDENT').aggregate(Avg('cgpa'))['cgpa__avg'] or 0.0
+
+        return Response({
+            "total_students": total_students,
+            "total_departments": total_departments,
+            "total_courses": total_courses,
+            "average_cgpa": round(avg_cgpa, 2)
+        })
+
+
+class ProfileAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        serializer = UserSerializer(request.user)
+        return Response(serializer.data)

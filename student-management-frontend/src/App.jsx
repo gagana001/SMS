@@ -1,4 +1,4 @@
-import {BrowserRouter , Route, Routes} from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Students from "./pages/Students";
@@ -9,7 +9,7 @@ import NotFound from "./pages/NotFound";
 import Profile from "./pages/Profile";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
-import DashboardLayout from "./layouts/DashboardLayout";
+import DashboardLayout from "./Layouts/DashboardLayout";
 
 import {AuthProvider} from "./context/AuthContext"
 function App() {
@@ -21,7 +21,8 @@ function App() {
         <Routes>
 
         {/* Public routes*/}
-        <Route path="/" element={<Login/>} />
+        <Route path="/" element={<Navigate to="/dashboard" />} />
+        <Route path="/login" element={<Login />} />
 
         {/*Protected routes*/}
         <Route
