@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import api from "../api/axios";
 
 function Dashboard() {
@@ -6,81 +6,74 @@ function Dashboard() {
         total_students: 0,
         total_departments: 0,
         total_courses: 0,
-        average_cgpa: 0,
+        average_cgpa: 0.0,
     });
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
 
     useEffect(() => {
-        const fetchStats = async () => {
-            try {
-                const response = await api.get("dashboard/");
-                setStats(response.data);
-            } catch (err) {
-                console.error("Error fetching dashboard stats:", err);
-                setError("Failed to load dashboard statistics.");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchStats();
+        loadDashboard();
     }, []);
 
-    if (loading) {
-        return (
-            <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "200px" }}>
-                <div className="spinner-border text-primary" role="status">
-                    <span className="visually-hidden">Loading...</span>
-                </div>
-            </div>
-        );
-    }
+    const loadDashboard = async () => {
+        try {
+            setLoading(true);
+            const response = await api.get("dashboard/");
+            setStats(response.data);
+        } catch (error) {
+            console.error("Error loading dashboard data:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    if (loading) return <div className="text-center mt-5"><h3>Loading stats...</h3></div>;
 
     return (
-        <div>
-            <h2 className="mb-4">Dashboard</h2>
-            {error && <div className="alert alert-danger">{error}</div>}
-            <div className="row">
-                <div className="col-md-4">
-                    <div className="card shadow text-center">
-                        <div className="card-body">
-                            <h3>👨‍🎓</h3>
-                            <h5>Students</h5>
-                            <h2>{stats.total_students}</h2>
+        <div className="container">
+            <h2 className="mb-4">📊 Dashboard</h2>
+
+            <div className="row g-3">
+                {/* Students Card */}
+                <div className="col-md-3">
+                    <div className="card shadow text-center border-0 bg-primary text-white h-100">
+                        <div className="card-body d-flex flex-column justify-content-center py-4">
+                            <h3 className="display-6">👨‍🎓</h3>
+                            <h5 className="card-title text-white-50">Students</h5>
+                            <h2 className="fw-bold mb-0">{stats.total_students}</h2>
                         </div>
                     </div>
                 </div>
 
-                <div className="col-md-4">
-                    <div className="card shadow text-center">
-                        <div className="card-body">
-                            <h3>🏢</h3>
-                            <h5>Departments</h5>
-                            <h2>{stats.total_departments}</h2>
+                {/* Departments Card */}
+                <div className="col-md-3">
+                    <div className="card shadow text-center border-0 bg-success text-white h-100">
+                        <div className="card-body d-flex flex-column justify-content-center py-4">
+                            <h3 className="display-6">🏢</h3>
+                            <h5 className="card-title text-white-50">Departments</h5>
+                            <h2 className="fw-bold mb-0">{stats.total_departments}</h2>
                         </div>
                     </div>
                 </div>
 
-                <div className="col-md-4">
-                    <div className="card shadow text-center">
-                        <div className="card-body">
-                            <h3>📚</h3>
-                            <h5>Courses</h5>
-                            <h2>{stats.total_courses}</h2>
+                {/* Courses Card */}
+                <div className="col-md-3">
+                    <div className="card shadow text-center border-0 bg-warning text-dark h-100">
+                        <div className="card-body d-flex flex-column justify-content-center py-4">
+                            <h3 className="display-6">📚</h3>
+                            <h5 className="card-title text-dark-50">Courses</h5>
+                            <h2 className="fw-bold mb-0">{stats.total_courses}</h2>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div className="row mt-4">
-                <div className="col-md-12">
-                    <div className="card shadow p-4">
-                        <h4>📊 Performance Summary</h4>
-                        <hr />
-                        <p className="lead mb-0">
-                            Average CGPA across all registered students is <strong>{stats.average_cgpa}</strong>.
-                        </p>
+                {/* Average CGPA Card */}
+                <div className="col-md-3">
+                    <div className="card shadow text-center border-0 bg-danger text-white h-100">
+                        <div className="card-body d-flex flex-column justify-content-center py-4">
+                            <h3 className="display-6">⭐</h3>
+                            <h5 className="card-title text-white-50">Average CGPA</h5>
+                            <h2 className="fw-bold mb-0">{stats.average_cgpa}</h2>
+                        </div>
                     </div>
                 </div>
             </div>

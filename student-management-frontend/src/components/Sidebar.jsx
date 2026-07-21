@@ -1,47 +1,64 @@
-import { NavLink, useNavigate } from "react-router-dom";
 import { useContext } from "react";
+import { NavLink } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
-function Sidebar() {
-    const { logout } = useContext(AuthContext);
-    const navigate = useNavigate();
 
-    const handleLogout = () => {
-        logout();
-        navigate("/");
-    };
+function Sidebar() {
+    const {user}=useContext(AuthContext);
 
     return (
-        <div className="sidebar d-flex flex-column justify-content-between text-white p-3">
-            <div>
-                <h5 className="text-center mb-4 mt-2">SMS Portal</h5>
-                <hr />
-                <ul className="nav nav-pills flex-column mb-auto">
-                    <li className="nav-item mb-2">
-                        <NavLink to="/dashboard" className="nav-link d-flex align-items-center">
-                            <span className="me-2">📊</span> Dashboard
-                        </NavLink>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <NavLink to="/students" className="nav-link d-flex align-items-center">
-                            <span className="me-2">🎓</span> Students
-                        </NavLink>
-                    </li>
-                    <li className="nav-item mb-2">
-                        <NavLink to="/profile" className="nav-link d-flex align-items-center">
-                            <span className="me-2">👤</span> Profile
-                        </NavLink>
-                    </li>
-                </ul>
-            </div>
-            <div>
-                <hr />
-                <button className="btn btn-danger w-100 d-flex align-items-center justify-content-center pointer" onClick={handleLogout}>
-                    <span className="me-2">🚪</span> Logout
-                </button>
-            </div>
+
+        <div className="sidebar p-3">
+
+            <h4 className="text-white">
+
+                Menu
+
+            </h4>
+
+            <NavLink
+                to="/dashboard"
+                className="nav-link "
+            >
+                🏠 Dashboard
+            </NavLink>
+
+            <NavLink
+                to="/students"
+                className="nav-link"
+            >
+                👨‍🎓 Students
+            </NavLink>
+
+            {user?.role==="ADMIN" && (
+                <>
+                <NavLink
+                to="/departments"
+                className="nav-link">
+                    🏠 Departments 
+                </NavLink>
+
+                <NavLink
+                to="/courses"
+                className="nav-link">
+                    🏠 Courses 
+                </NavLink>
+
+                </>
+
+            )}
+
+            <NavLink
+                to="/profile"
+                className="nav-link"
+            >
+                👤 Profile
+            </NavLink>
+
         </div>
+
     );
+
 }
 
 export default Sidebar;

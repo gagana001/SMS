@@ -1,24 +1,37 @@
-/* eslint-disable react-refresh/only-export-components */
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
 import api from "../api/axios";
 
 export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
 
-    const [user, setUser] = useState(() => {
-        const token = localStorage.getItem("access");
-        return token ? { token } : null;
-    });
+    const [user, setUser] = useState(null);
 
-    const [loading] = useState(false);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+
+        const token = localStorage.getItem("access");
+        const userData=localStorage.getItem("user");
+
+        if (token && userData) {
+
+            setUser(
+            JSON.parse(userData)
+            );
+
+        }
+
+        setLoading(false);
+
+    }, []);
 
     const login = async (username, password) => {
 
         try {
 
             const response = await api.post(
-                "token/",
+                "/token/",
                 {
                     username,
                     password,
@@ -35,9 +48,9 @@ export function AuthProvider({ children }) {
                 response.data.refresh
             );
 
-            setUser({
-                token: response.data.access,
-            });
+            localStorage.setItem("user",JSON.stringify(response.data.user));
+
+            setUser(response.data.user);
 
             return {
                 success: true,

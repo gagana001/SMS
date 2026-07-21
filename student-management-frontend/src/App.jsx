@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import {BrowserRouter , Route, Routes} from "react-router-dom";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Students from "./pages/Students";
@@ -7,9 +7,11 @@ import StudentDetails from "./pages/StudentDetails";
 import EditStudent from "./pages/EditStudent";
 import NotFound from "./pages/NotFound";
 import Profile from "./pages/Profile";
+import Departments from "./pages/Departments";
+import Courses from "./pages/Courses";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
-import DashboardLayout from "./Layouts/DashboardLayout";
+import DashboardLayout from "./layouts/DashboardLayout";
 
 import {AuthProvider} from "./context/AuthContext"
 function App() {
@@ -21,8 +23,7 @@ function App() {
         <Routes>
 
         {/* Public routes*/}
-        <Route path="/" element={<Navigate to="/dashboard" />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Login/>} />
 
         {/*Protected routes*/}
         <Route
@@ -69,12 +70,36 @@ function App() {
         }
         />
 
+
+
         <Route
-        path="/students/details"
+        path="/students/:id"
         element={
           <ProtectedRoute>
             <DashboardLayout>
               <StudentDetails/>
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+        />
+
+        <Route
+        path="/departments"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Departments/>
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+        />
+
+        <Route
+        path="/courses"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Courses/>
             </DashboardLayout>
           </ProtectedRoute>
         }
@@ -96,6 +121,9 @@ function App() {
         </Routes>
         </AuthProvider>
         </BrowserRouter>
+
+
+
 
     );
 

@@ -8,6 +8,8 @@ from .serializers import (
     StudentSerializer,
     StudentWriteSerializer,
     UserSerializer,
+    DepartmentSerializer,
+    courseSerializer,
 )
 
 from rest_framework.permissions import IsAuthenticated
@@ -93,3 +95,28 @@ class ProfileAPIView(APIView):
     def get(self, request):
         serializer = UserSerializer(request.user)
         return Response(serializer.data)
+
+
+class DepartmentListCreateAPI(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+
+
+class DepartmentRetrieveUpdateDestroyAPI(generics.RetrieveUpdateDestroyAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+
+
+class CourseListCreateAPI(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = Course.objects.all()
+    serializer_class = courseSerializer
+
+
+class CourseRetrieveUpdateDestroyAPI(generics.RetrieveUpdateDestroyAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = Course.objects.all()
+    serializer_class = courseSerializer
+

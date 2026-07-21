@@ -1,61 +1,137 @@
 import { useState, useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
 function Login() {
-    const { login } = useContext(AuthContext);
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
+
     const navigate = useNavigate();
 
+    const { login } = useContext(AuthContext);
+
+    const [username, setUsername] = useState("");
+
+    const [password, setPassword] = useState("");
+
+    const [error, setError] = useState("");
+
     const handleSubmit = async (e) => {
+
         e.preventDefault();
+
         setError("");
-        setLoading(true);
-        const res = await login(username, password);
-        setLoading(false);
-        if (res.success) {
+
+        const result = await login(username, password);
+
+        if (result.success) {
+
             navigate("/dashboard");
-        } else {
-            setError("Invalid username or password");
+
         }
+
+        else {
+
+            setError("Invalid Username or Password");
+
+        }
+
     };
 
     return (
+
         <div className="container">
-            <div className="card login-card p-4 shadow">
-                <h3 className="text-center mb-4">🔑 Login Portal</h3>
-                {error && <div className="alert alert-danger">{error}</div>}
+
+            <div className="login-card card shadow p-4">
+
+                <h2 className="text-center mb-4">
+
+                    Student Management System
+
+                </h2>
+
                 <form onSubmit={handleSubmit}>
+
                     <div className="mb-3">
-                        <label className="form-label">Username</label>
+
+                        <label className="form-label">
+
+                            Username
+
+                        </label>
+
                         <input
+
                             type="text"
+
                             className="form-control"
+
                             value={username}
-                            onChange={(e) => setUsername(e.target.value)}
+
+                            onChange={(e) =>
+                                setUsername(e.target.value)
+                            }
+
                             required
+
                         />
+
                     </div>
+
                     <div className="mb-3">
-                        <label className="form-label">Password</label>
+
+                        <label className="form-label">
+
+                            Password
+
+                        </label>
+
                         <input
+
                             type="password"
+
                             className="form-control"
+
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+
+                            onChange={(e) =>
+                                setPassword(e.target.value)
+                            }
+
                             required
+
                         />
+
                     </div>
-                    <button type="submit" className="btn btn-primary w-100 mt-2" disabled={loading}>
-                        {loading ? "Logging in..." : "Login"}
+
+                    {
+
+                        error &&
+
+                        <div className="alert alert-danger">
+
+                            {error}
+
+                        </div>
+
+                    }
+
+                    <button
+
+                        className="btn btn-primary w-100"
+
+                    >
+
+                        Login
+
                     </button>
+
                 </form>
+
             </div>
+
         </div>
+
     );
+
 }
 
 export default Login;
